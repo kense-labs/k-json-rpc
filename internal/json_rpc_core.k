@@ -1,4 +1,4 @@
-namespace core;
+namespace json_rpc_core;
 
 import std;
 
