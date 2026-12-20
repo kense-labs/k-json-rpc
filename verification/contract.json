@@ -1,0 +1,8 @@
+{
+  "scope": "JSON-RPC 2.0 远程调用请求构造与校验，强制 jsonrpc=\"2.0\"、合法方法名（拒绝 rpc. 保留前缀与空名）与合法 JSON 参数。",
+  "domain": "覆盖方法名、保留前缀 rpc.、正负 id 与参数格式合法性共 32 组样本。",
+  "mutant": [
+    "if starts_with(method, \"rpc.\") {",
+    "if starts_with(method, \"rpc_never.\") {"
+  ]
+}
