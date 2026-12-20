@@ -25,14 +25,6 @@ fn valid_params_shape(p: const u8[:]) -> bool {
 
 fn append_i64(buf: u8[>..]&, n: i64) {
     var v = n;
-    if v == 0 {
-        buf.push(48);
-        return;
-    }
-    if v < 0 {
-        buf.push(45);
-        v = -v;
-    }
     var digits: u8[24] = [0; 24];
     var len:    i64    = 0;
     while v > 0 {
