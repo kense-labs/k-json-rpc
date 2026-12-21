@@ -9,7 +9,7 @@ struct RpcCall {
     valid:   bool      = false,
 }
 
-fn rpc_diagnostic(rc: i64) -> const u8[:] {
+inline fn rpc_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 {
         return "ok";
     }
@@ -25,7 +25,7 @@ fn rpc_diagnostic(rc: i64) -> const u8[:] {
     return "invalid_id";
 }
 
-fn make_call(id: i64, method: const u8[:], params: const u8[:], out: RpcCall&) -> i64 {
+inline fn make_call(id: i64, method: const u8[:], params: const u8[:], out: RpcCall&) -> i64 {
     out = RpcCall { .. };
     if id <= 0 {
         return 4;
