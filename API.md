@@ -3,8 +3,11 @@
 建议导入名为 `json_rpc`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-make_call(input, options) -> Result
-rpc_diagnostic(error) -> Diagnostic
+make_call(id, method, params, out) -> i64
+make_notification(method, params, out) -> i64
+make_result(id, result_json, out) -> i64
+make_error(id, code, message, out) -> i64
+rpc_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

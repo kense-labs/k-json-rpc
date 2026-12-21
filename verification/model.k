@@ -34,7 +34,9 @@ fn main() {
                 let rc = json_rpc::make_call(id, method, params, call);
                 let actual = rc == 0;
                 let post = if expected {
+                    var resp = json_rpc::RpcCall { .. };
                     call.valid && call.id == 42 && starts_with(call.payload[..], "{\"jsonrpc\":\"2.0\"")
+                        && json_rpc::make_result(id, "true", resp) == 0 && resp.valid
                 } else {
                     !call.valid && rc != 0
                 };

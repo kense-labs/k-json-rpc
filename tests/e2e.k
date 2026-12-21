@@ -24,5 +24,12 @@ fn main() {
     assert(json_rpc::rpc_diagnostic(0) == "ok");
     assert(json_rpc::rpc_diagnostic(1) == "invalid_method");
     assert(json_rpc::rpc_diagnostic(4) == "invalid_id");
+    var notif = json_rpc::RpcCall { .. };
+    assert(json_rpc::make_notification("log.emit", "{\"lvl\":\"info\"}", notif) == 0 && notif.valid && notif.id == 0);
+    assert(notif.payload[..] == "{\"jsonrpc\":\"2.0\",\"method\":\"log.emit\",\"params\":{\"lvl\":\"info\"}}");
+    var resp = json_rpc::RpcCall { .. };
+    assert(json_rpc::make_result(7, "3", resp) == 0 && resp.valid && resp.payload[..] == "{\"jsonrpc\":\"2.0\",\"result\":3,\"id\":7}");
+    assert(json_rpc::make_error(7, json_rpc::ERR_METHOD_NOT_FOUND, "not found", resp) == 0 && resp.valid);
+    assert(resp.payload[..] == "{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32601,\"message\":\"not found\"},\"id\":7}");
     print("E2E OK");
 }
