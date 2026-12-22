@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `2cd7cd785199f4dc0d6facf8e6d9774dbe40503a`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `1d5906702f2832ebf5335ac708d3ec8578c7a6cd`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为JSON-RPC 2.0 远程调用请求构造与校验，强制 jsonrpc="2.0"、合法方法名（拒绝 rpc. 保留前缀与空名）与合法 JSON 参数。
 - [独立判据及枚举](model.k) 生成 32 个观察值，期望为真的有 2 个，为假的有 30 个。
 - 输入边界为覆盖方法名、保留前缀 rpc.、正负 id 与参数格式合法性共 32 组样本。
-- 契约文件 SHA-256 为 `837cadc3ffe0e28e21d9fe7c25449f1051c1cb895b465f37fa57062189f8e50e`。
+- 契约文件 SHA-256 为 `a5bc982c39e5e8463851dafa68107eb8b6468afacf78bc477f946fa40d3b44dd`。
 
 ## 结果
 
@@ -21,7 +21,15 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `if starts_with(method, "rpc.") {` 改为 `if starts_with(method, "rpc_never.") {` 后，第 20 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    }
+    if !json_rpc_core::valid_method_chars(method) {
+        return 1;
+    }
+    if method.len >= 4 && method[0..4] == "rpc." {` 改为 `    }
+    if !json_rpc_core::valid_method_chars(method) {
+        return 1;
+    }
+    if method.len >= 4 && method[0..4] == "xxx." {` 后，第 20 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
